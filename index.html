@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson Plan Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Competency Based Lesson Plan Generator</h1>
+        <p class="subtitle">Indian Education System Template</p>
+      </div>
+
+      <form id="lessonPlanForm" class="lesson-form">
+        <!-- School Information -->
+        <div class="card">
+          <div class="card__header">
+            <h2>School Information</h2>
+          </div>
+          <div class="card__body">
+            <div class="form-group">
+              <label for="schoolName" class="form-label">School Name *</label>
+              <input
+                type="text"
+                id="schoolName"
+                name="schoolName"
+                class="form-control"
+                required
+                placeholder="Enter school name"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher and Subject Information -->
+        <div class="card">
+          <div class="card__header">
+            <h2>Teacher & Subject Information</h2>
+          </div>
+          <div class="card__body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="teacherName" class="form-label"
+                  >Teacher Name *</label
+                >
+                <input
+                  type="text"
+                  id="teacherName"
+                  name="teacherName"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="designation" class="form-label"
+                  >Designation *</label
+                >
+                <input
+                  type="text"
+                  id="designation"
+                  name="designation"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject *</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="className" class="form-label">Class *</label>
+                <input
+                  type="text"
+                  id="className"
+                  name="className"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="section" class="form-label">Section</label>
+                <input
+                  type="text"
+                  id="section"
+                  name="section"
+                  class="form-control"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lesson Information -->
+        <div class="card">
+          <div class="card__header">
+            <h2>Lesson Information</h2>
+          </div>
+          <div class="card__body">
+            <div class="form-group">
+              <label for="lessonName" class="form-label"
+                >Lesson/Unit Name *</label
+              >
+              <input
+                type="text"
+                id="lessonName"
+                name="lessonName"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="periods" class="form-label"
+                  >Number of Periods *</label
+                >
+                <input
+                  type="number"
+                  id="periods"
+                  name="periods"
+                  class="form-control"
+                  required
+                  min="1"
+                />
+              </div>
+              <div class="form-group">
+                <label for="startDate" class="form-label">Start Date *</label>
+                <input
+                  type="date"
+                  id="startDate"
+                  name="startDate"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="endDate" class="form-label">End Date *</label>
+                <input
+                  type="date"
+                  id="endDate"
+                  name="endDate"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section A: Learning Outcomes -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionA">
+            <h3>A. Learning Outcomes</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionA">
+            <p class="section-description">
+              Specific to the lesson mapped with NCERT learning outcomes
+            </p>
+            <div id="learningOutcomes">
+              <div class="form-group outcome-group">
+                <label class="form-label">Learning Outcome 1 *</label>
+                <textarea
+                  name="learningOutcome[]"
+                  class="form-control"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              onclick="addLearningOutcome()"
+            >
+              + Add Another Outcome
+            </button>
+          </div>
+        </div>
+
+        <!-- Section B: Pedagogical Strategies -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionB">
+            <h3>B. Pedagogical Strategies</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionB">
+            <p class="section-description">
+              Art integrated/Sports integrated/Story telling based/Toy based/Any
+              other pedagogy
+            </p>
+            <div class="checkbox-grid">
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Story telling"
+                />
+                <span>Story telling</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Sports integrated"
+                />
+                <span>Sports integrated</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Art integrated"
+                />
+                <span>Art integrated</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Toy based"
+                />
+                <span>Toy based</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Real life integrated"
+                />
+                <span>Real life integrated</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="pedagogicalStrategies"
+                  value="Other"
+                />
+                <span>Other</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Additional Details</label>
+              <textarea
+                name="pedagogicalDetails"
+                class="form-control"
+                rows="3"
+                placeholder="Describe your pedagogical approach..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Student Presentations -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionC">
+            <h3>C. Student Presentation Topics</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionC">
+            <p class="section-description">
+              Once in a week by rearranging classroom setting suitable for group
+              work
+            </p>
+            <div id="presentationTopics">
+              <div class="form-group">
+                <label class="form-label">Presentation Topic 1</label>
+                <textarea
+                  name="presentationTopic[]"
+                  class="form-control"
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              onclick="addPresentationTopic()"
+            >
+              + Add Another Topic
+            </button>
+          </div>
+        </div>
+
+        <!-- Section D: 21st Century Skills -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionD">
+            <h3>D. 21st Century Skills</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionD">
+            <p class="section-description">
+              Name 21st Century Skills to be developed
+            </p>
+            <div class="checkbox-grid">
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Critical thinking"
+                />
+                <span>Critical thinking</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Analytical reasoning"
+                />
+                <span>Analytical reasoning</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Computational ability"
+                />
+                <span>Computational ability</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Information literacy"
+                />
+                <span>Information literacy</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Technology literacy"
+                />
+                <span>Technology literacy</span>
+              </label>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  name="centurySkills"
+                  value="Creativity and Innovation"
+                />
+                <span>Creativity and Innovation</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section E: Activities -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionE">
+            <h3>E. Activities/Experiments</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionE">
+            <p class="section-description">
+              Activities/Experiments/Hands-on-learning/Projects
+            </p>
+            <div id="activities">
+              <div class="form-group">
+                <label class="form-label">Activity/Experiment 1</label>
+                <textarea
+                  name="activity[]"
+                  class="form-control"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              onclick="addActivity()"
+            >
+              + Add Another Activity
+            </button>
+          </div>
+        </div>
+
+        <!-- Section F: Interdisciplinary Linkages -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionF">
+            <h3>F. Interdisciplinary Linkages</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionF">
+            <p class="section-description">
+              Interdisciplinary linkage and infusion of Life Skills, Values,
+              Gender Sensitivity and Environmental Awareness
+            </p>
+            <div class="form-group">
+              <label class="form-label">Physics & IT Integration</label>
+              <textarea
+                name="physicsIT"
+                class="form-control"
+                rows="2"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Values Integration</label>
+              <textarea name="values" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Life Skills Integration</label>
+              <textarea
+                name="lifeSkills"
+                class="form-control"
+                rows="2"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Environmental Awareness</label>
+              <textarea
+                name="environmental"
+                class="form-control"
+                rows="2"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section G: Resources -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionG">
+            <h3>G. Resources</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionG">
+            <p class="section-description">Resources (including ICT)</p>
+            <div id="resources">
+              <div class="form-group">
+                <label class="form-label">Resource 1</label>
+                <input type="text" name="resource[]" class="form-control" />
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              onclick="addResource()"
+            >
+              + Add Another Resource
+            </button>
+          </div>
+        </div>
+
+        <!-- Section H: Assessment -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionH">
+            <h3>H. Assessment Items</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionH">
+            <p class="section-description">
+              Assessment items for measuring the attainment of learning outcomes
+              in the class and as home assignments
+            </p>
+            <div class="assessment-table-container">
+              <table class="assessment-table">
+                <thead>
+                  <tr>
+                    <th colspan="3">CLASS ASSESSMENT</th>
+                    <th colspan="3">HOME ASSIGNMENT</th>
+                  </tr>
+                  <tr>
+                    <th>Items</th>
+                    <th>No of Items</th>
+                    <th>Sl.No. of LO</th>
+                    <th>Items</th>
+                    <th>No. of Items</th>
+                    <th>Sl.No. of LO</th>
+                  </tr>
+                </thead>
+                <tbody id="assessmentTableBody">
+                  <tr>
+                    <td>
+                      <select
+                        name="classItem[]"
+                        class="form-control assessment-select"
+                      >
+                        <option value="">Select Item</option>
+                        <option value="Oral Quiz">Oral Quiz</option>
+                        <option value="Portfolio">Portfolio</option>
+                        <option value="Multiple choice Questions">
+                          Multiple choice Questions
+                        </option>
+                        <option value="Very Short Answer Questions">
+                          Very Short Answer Questions
+                        </option>
+                        <option value="Short Answer Questions">
+                          Short Answer Questions
+                        </option>
+                        <option value="Long Answer Questions">
+                          Long Answer Questions
+                        </option>
+                        <option value="Competency based Questions">
+                          Competency based Questions
+                        </option>
+                        <option value="Presentation">Presentation</option>
+                        <option value="Puzzle">Puzzle</option>
+                        <option value="Group Project">Group Project</option>
+                        <option value="Individual Project">
+                          Individual Project
+                        </option>
+                        <option value="Any other Item">Any other Item</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        name="classItemCount[]"
+                        class="form-control assessment-input"
+                        min="0"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        name="classLONumber[]"
+                        class="form-control assessment-input"
+                      />
+                    </td>
+                    <td>
+                      <select
+                        name="homeItem[]"
+                        class="form-control assessment-select"
+                      >
+                        <option value="">Select Item</option>
+                        <option value="Oral Quiz">Oral Quiz</option>
+                        <option value="Portfolio">Portfolio</option>
+                        <option value="Multiple choice Questions">
+                          Multiple choice Questions
+                        </option>
+                        <option value="Very Short Answer Questions">
+                          Very Short Answer Questions
+                        </option>
+                        <option value="Short Answer Questions">
+                          Short Answer Questions
+                        </option>
+                        <option value="Long Answer Questions">
+                          Long Answer Questions
+                        </option>
+                        <option value="Competency based Questions">
+                          Competency based Questions
+                        </option>
+                        <option value="Presentation">Presentation</option>
+                        <option value="Puzzle">Puzzle</option>
+                        <option value="Group Project">Group Project</option>
+                        <option value="Individual Project">
+                          Individual Project
+                        </option>
+                        <option value="Any other Item">Any other Item</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="number"
+                        name="homeItemCount[]"
+                        class="form-control assessment-input"
+                        min="0"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="text"
+                        name="homeLONumber[]"
+                        class="form-control assessment-input"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                onclick="addAssessmentRow()"
+              >
+                + Add Row
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section I: Remedial Teaching -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionI">
+            <h3>I. Remedial Teaching Plans</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionI">
+            <p class="section-description">
+              Remedial Teaching Plans/Plan for unfinished portion of previous
+              unit
+            </p>
+            <div class="form-group">
+              <textarea
+                name="remedialPlans"
+                class="form-control"
+                rows="4"
+                placeholder="Describe your remedial teaching strategies..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section J: Inclusive Practices -->
+        <div class="card section-card">
+          <div class="card__header collapsible" data-section="sectionJ">
+            <h3>J. Inclusive Practices</h3>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="card__body section-content" id="sectionJ">
+            <p class="section-description">
+              Activities/Support measures for Differently abled students
+            </p>
+            <div class="form-group">
+              <textarea
+                name="inclusivePractices"
+                class="form-control"
+                rows="4"
+                placeholder="Describe activities and support measures..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <div class="action-buttons">
+            <button type="button" id="saveDraftBtn" class="btn btn--secondary">
+              Save Draft
+            </button>
+            <button type="button" id="loadDraftBtn" class="btn btn--outline">
+              Load Draft
+            </button>
+            <button type="button" id="previewBtn" class="btn btn--outline">
+              Preview
+            </button>
+            <button type="button" id="resetBtn" class="btn btn--outline">
+              Reset Form
+            </button>
+            <button type="submit" id="generateBtn" class="btn btn--primary">
+              Generate Document
+            </button>
+          </div>
+          <div class="progress-indicator">
+            <span id="completionStatus"
+              >Form completion: <strong id="completionPercent">0%</strong></span
+            >
+          </div>
+        </div>
+      </form>
+
+      <!-- Loading Modal -->
+      <div id="loadingModal" class="modal hidden">
+        <div class="modal-content">
+          <div class="loading-spinner"></div>
+          <p>Generating your lesson plan document...</p>
+          <p class="text-small">
+            Please wait while we create your Word document with proper
+            formatting.
+          </p>
+        </div>
+      </div>
+
+      <!-- Preview Modal -->
+      <div id="previewModal" class="modal hidden">
+        <div class="modal-content modal-large">
+          <div class="modal-header">
+            <h3>Lesson Plan Preview</h3>
+            <button type="button" class="modal-close" onclick="closePreview()">
+              &times;
+            </button>
+          </div>
+          <div id="previewContent" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
